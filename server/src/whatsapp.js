@@ -1,18 +1,16 @@
 import { Boom } from '@hapi/boom';
 import fs from 'fs';
 import path from 'path';
-import { createRequire } from 'module';
 import pino from 'pino';
 import QRCode from 'qrcode';
 import { DATA_DIR } from './config.js';
 
-// Baileys is CommonJS; importing it via a plain ESM default/named import is
-// unreliable across versions (named exports sometimes end up undefined after
-// interop). Loading it through createRequire sidesteps that entirely.
-const require = createRequire(import.meta.url);
-const baileysPkg = require('@whiskeysockets/baileys');
-const makeWASocket = baileysPkg.default || baileysPkg.makeWASocket || baileysPkg;
-const { useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion } = baileysPkg;
+// Baileys 7.x is a pure ES module: named imports work directly.
+import makeWASocket, {
+  useMultiFileAuthState,
+  DisconnectReason,
+  fetchLatestBaileysVersion,
+} from '@whiskeysockets/baileys';
 
 const AUTH_DIR = path.join(DATA_DIR, 'sessions');
 
